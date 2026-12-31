@@ -1,0 +1,15 @@
+kejora
+kejora.exe
+train
+dist/
+*.bin
+latih/
+# rahasia: jangan pernah di-commit / secrets: never commit
+*.keystore
+*.jks
+*.pem
+*.key
+.env
+*.env
+rahasia*/
+config.json
