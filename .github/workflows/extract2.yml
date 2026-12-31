@@ -1,0 +1,53 @@
+name: Replace Kejora with 1.5 source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/extract2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace repository contents with archive
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil, subprocess, zipfile
+          archive = pathlib.Path('Kejora-terbaru.zip')
+          target = pathlib.Path('/tmp/kejora-extract')
+          target.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive) as z:
+              z.extractall(target)
+          entries = [p for p in target.iterdir() if p.name != '__MACOSX']
+          root = entries[0] if len(entries) == 1 and entries[0].is_dir() else target
+          keep = {'.github/FUNDING.yml', '.github/workflows/extract2.yml', 'Kejora-terbaru.zip'}
+          tracked = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          for name in tracked:
+              if name not in keep:
+                  pathlib.Path(name).unlink(missing_ok=True)
+          for p in root.iterdir():
+              if p.name in ('__MACOSX', '.git'):
+                  continue
+              dest = pathlib.Path(p.name)
+              if p.is_dir():
+                  shutil.copytree(p, dest, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(p, dest)
+          print('Archive root entries:', sorted(p.name for p in root.iterdir()))
+          PY
+          mkdir -p .github
+          printf 'ko_fi: uidown\n' > .github/FUNDING.yml
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+            [ -e "$f" ] || continue
+            [ "$f" = '.github/workflows/extract2.yml' ] && continue
+            mv "$f" "wf-$(basename "$f").txt"
+          done
+          rm -f Kejora-terbaru.zip .github/workflows/extract2.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Replace Kejora with 1.5 (C++) source'
+          git push
