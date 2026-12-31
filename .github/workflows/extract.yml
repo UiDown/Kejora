@@ -33,6 +33,7 @@ jobs:
           PY
           mkdir -p .github
           printf 'ko_fi: uidown\n' > .github/FUNDING.yml
+          if [ -f .github/workflows/build.yml ]; then mv .github/workflows/build.yml build-workflow.yml.txt; fi
           rm -f Kejora__2__1_3e5m.zip .github/workflows/extract.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
