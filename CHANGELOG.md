@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5 (31 December 2026)
+- Network retrained with a seventh round of self-play (12.9 million positions in total). The new games
+  start from 63,000 positions taken from games of Spassky, Petrosian, Fischer, Carlsen, Tal and
+  Kasparov (supplied by UiDown). Only the positions are used: every label comes from Kejora's own
+  search and results. Against 1.4: +18 +/- 14 Elo in 1400 games at 25,000 nodes per move (SPRT [0, 10]
+  not concluded, LLR 2.10 of 2.94). Not measured against other engines.
+
 ## 1.4 (30 December 2026)
 - Network retrained with a sixth round of self-play (11.1 million positions in total). The new games
   start from 391 opening positions (`tools/pembukaan.epd`, from a list supplied by UiDown) followed by

@@ -102,7 +102,7 @@ int main(int argc, char **argv) {
         std::istringstream in(b);
         std::string k; in >> k;
         if (k == "uci") {
-            printf("id name Kejora 1.4\nid author UiDown (code written by Claude, an AI by Anthropic)\n"
+            printf("id name Kejora 1.5\nid author UiDown (code written by Claude, an AI by Anthropic)\n"
                    "option name Hash type spin default 64 min 1 max 2048\noption name Threads type spin default 1 min 1 max 64\n"
                    "option name Ponder type check default false\noption name MultiPV type spin default 1 min 1 max 256\noption name Clear Hash type button\noption name Move Overhead type spin default 30 min 0 max 5000\noption name UCI_LimitStrength type check default false\noption name UCI_Elo type spin default 1320 min 1320 max 2800\n"
 #ifdef UJI

@@ -56,6 +56,9 @@ Measured on 30 December 2026 with version 1.3, fastchess, 4 s + 0.04 s per move,
 That is roughly **2950** on Stockfish's UCI_Elo scale at this fast time control. It is a rough
 figure: not a FIDE rating or a rating-list result, and UCI_Elo was calibrated at much slower games.
 
+Version 1.5 adds a retrained network: +18 +/- 14 Elo against 1.4 in 1400 self-play games. The figure
+against Stockfish below was measured on 1.4.
+
 Version 1.4 has a retrained network: +33 +/- 17 Elo against 1.3 in 960 self-play games. Against
 Stockfish at UCI_Elo 3190 it scored 29 wins, 38 draws and 133 losses (24.0 %, 200 games), about
 **2990** on the same scale. The difference from 1.3 there (21.3 % in 120 games) is within the noise.
@@ -72,7 +75,7 @@ played like about 1500, the 2300 level like about 2360. Use one thread for limit
 
 ## How the network was made
 
-The engine played itself (about 11.1 million quiet positions, six generations), each
+The engine played itself (about 12.9 million quiet positions, seven generations), each
 generation using the network of the one before. `src/data.h` makes the data, `tools/train.cpp`
 trains the network.
 
