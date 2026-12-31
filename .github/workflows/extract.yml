@@ -1,0 +1,41 @@
+name: Extract Kejora source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/extract.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive into repository root
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil, zipfile
+          archive = pathlib.Path('Kejora__2__1_3e5m.zip')
+          target = pathlib.Path('/tmp/kejora-extract')
+          target.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive) as z:
+              z.extractall(target)
+          entries = [p for p in target.iterdir() if p.name != '__MACOSX']
+          root = entries[0] if len(entries) == 1 and entries[0].is_dir() else target
+          for p in root.iterdir():
+              if p.name in ('__MACOSX', '.git'):
+                  continue
+              dest = pathlib.Path(p.name)
+              if p.is_dir():
+                  shutil.copytree(p, dest, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(p, dest)
+          PY
+          mkdir -p .github
+          printf 'ko_fi: uidown\n' > .github/FUNDING.yml
+          rm -f Kejora__2__1_3e5m.zip .github/workflows/extract.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add Kejora source (MIT)'
+          git push
